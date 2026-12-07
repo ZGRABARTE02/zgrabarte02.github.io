@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>zGRABARTE02</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f1e9;color:#25221e;font-family:Arial,sans-serif}
+header{background:#191919;color:white;text-align:center;padding:28px 15px}
+header h1{margin:0;color:#e4bd79;font-size:30px}
+header p{margin-bottom:0}
+main{max-width:650px;margin:auto;padding:18px}
+h2{text-align:center}
+.productos{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.producto{background:white;border:2px solid #ddd;border-radius:12px;padding:14px 4px;text-align:center;font-size:15px}
+.producto:focus,.producto:hover{border-color:#b58b48}
+button,select,input{font-size:16px}
+label{display:block;margin-top:17px;font-weight:bold}
+input,select{width:100%;padding:12px;border:1px solid #aaa;border-radius:8px;margin-top:7px}
+button{cursor:pointer}
+.vista{background:#222;border-radius:15px;padding:25px 10px;margin-top:20px;text-align:center;color:white}
+.objeto{height:210px;display:flex;align-items:center;justify-content:center}
+.termo{width:85px;height:185px;border-radius:18px 18px 12px 12px;background:linear-gradient(90deg,#111,#555,#151515);border:3px solid #777;position:relative}
+.termo:before{content:"";position:absolute;top:-18px;left:23px;width:33px;height:17px;background:#999;border-radius:5px 5px 0 0}
+.mate{width:125px;height:115px;background:linear-gradient(90deg,#8c552d,#d39a58,#8c552d);border-radius:15px 15px 40px 40px}
+.matera{width:150px;height:125px;background:#b88952;clip-path:polygon(12% 0,88% 0,100% 100%,0 100%);border:2px solid #79512e}
+#nombre{color:white;font-size:20px;font-weight:bold;text-shadow:0 1px 3px black;overflow-wrap:anywhere}
+#enviar{background:#168447;color:white;border:0;border-radius:10px;width:100%;padding:16px;margin-top:20px;font-weight:bold}
+footer{text-align:center;padding:20px;color:#666}
+</style>
+</head>
+<body>
+<header>
+<h1>zGRABARTE02</h1>
+<p>PERSONALIZAMOS A TU GUSTO</p>
+</header>
+<main>
+<h2>¡Diseñá tu producto!</h2>
+<p>Elegí qué querés personalizar:</p>
+<div class="productos">
+<button class="producto" onclick="elegir('Termo')">🥤<br>Termos</button>
+<button class="producto" onclick="elegir('Mate')">🧉<br>Mates</button>
+<button class="producto" onclick="elegir('Matera')">🪵<br>Materas</button>
+</div>
+<label>Tu nombre o frase</label>
+<input id="texto" placeholder="Escribí tu nombre" oninput="actualizar()">
+<label>Elegí el color del diseño</label>
+<select id="color" onchange="actualizar()">
+<option value="white">Blanco</option>
+<option value="#e5bd78">Dorado</option>
+<option value="#ffaaaa">Rosa</option>
+<option value="#dddddd">Plateado</option>
+</select>
+<label>Elegí el tipo de letra</label>
+<select id="letra" onchange="actualizar()">
+<option value="Arial">Moderna</option>
+<option value="Georgia">Elegante</option>
+<option value="cursive">Manuscrita</option>
+</select>
+<div class="vista">
+<strong>VISTA PREVIA</strong>
+<div class="objeto">
+<div id="figura" class="termo">
+<div id="nombre">TU NOMBRE</div>
+</div>
+</div>
+<p id="seleccion">Producto: Termo</p>
+</div>
+<button id="enviar" onclick="pedido()">ENVIAR PEDIDO POR WHATSAPP</button>
+</main>
+<footer>zGRABARTE02 · Hecho con dedicación ❤️</footer>
+<script>
+let producto="Termo";
+function elegir(p){
+producto=p;
+document.getElementById("seleccion").textContent="Producto: "+p;
+let f=document.getElementById("figura");
+f.className=p.toLowerCase();
+}
+function actualizar(){
+let t=document.getElementById("texto").value||"TU NOMBRE";
+let n=document.getElementById("nombre");
+n.textContent=t;
+n.style.color=document.getElementById("color").value;
+n.style.fontFamily=document.getElementById("letra").value;
+}
+function pedido(){
+let nombre=document.getElementById("texto").value;
+if(!nombre){alert("Escribí tu nombre o frase primero");return;}
+alert("¡Tu diseño está preparado! En el siguiente paso conectaremos el WhatsApp de zGRABARTE02.");
+}
+</script>
+</body>
+</html>
